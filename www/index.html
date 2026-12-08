@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الورد الشاذلي</title>
+<style>
+.nib{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;border:1px solid #d9ac55}.nib b{font-family:Amiri,serif;font-size:1.25rem}.nib span{opacity:.75;font-size:.9rem}
+@font-face{font-family:"Amiri";font-weight:400;font-display:swap;src:url(fonts/amiri-arabic-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Amiri";font-weight:700;font-display:swap;src:url(fonts/amiri-arabic-700-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format("woff2")}
+.set label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(127,127,127,.18)}.set input{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid rgba(127,127,127,.4);background:transparent;color:inherit}.set .btn{margin-top:12px;font:inherit;padding:10px 14px;border-radius:10px;border:1px solid #d9ac55;background:transparent;color:inherit;width:100%}
+/* VOICE: quiet, devotional, a daily companion — few hues, air, fine detail
+   IDEA: a zawiya's wird booklet: green cover, gold rule, pages you turn day by day
+   PICTURE: the day's ring of forty beads, filling as the days are kept
+   COLOUR and TYPE: zawiya green ground, white paper, gold accent; Amiri for sacred text and titles, Plex Sans Arabic for UI
+   LAYOUT: one phone column — header ring, today's checklist, wird counters, forty-day beads, texts and dates in tabs */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6f3,#0b1511);--paper:light-dark(#ffffff,#13211b);--ink:light-dark(#14221c,#e6eee9);
+--mute:light-dark(#5d6d65,#93a69c);--green:#0e4a36;--green2:light-dark(#1d6b4f,#5fb592);--gold:light-dark(#a8781c,#d9ac55);
+--line:light-dark(#e1e7e3,#22342b);--soft:light-dark(#e8f1ec,#183027);--red:light-dark(#b3382c,#e0786c);--amber:light-dark(#9a6a00,#e0b34f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+header{background:var(--green);color:#fff;padding:20px max(5vw,16px) 26px}
+.top{max-width:560px;margin:auto;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+h1{font:700 30px/1.1 Amiri,serif;margin:0}
+.sub{color:#cfe3d8;font-size:14px;margin-top:6px}
+.ring{width:104px;height:104px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:700 26px/1 "IBM Plex Sans Arabic"}
+.ring small{display:block;font-size:12px;font-weight:400;color:#cfe3d8;margin-top:4px}
+main{max-width:560px;margin:auto;padding:0 max(4vw,12px) 40px}
+.tabs{display:flex;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:5px;margin:-18px 0 16px;position:relative;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.tabs button{flex:1;border:0;background:none;border-radius:10px;padding:10px 4px;min-height:44px;font-weight:500;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--green);color:#fff}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.daynav{display:flex;align-items:center;gap:10px}
+.daynav .t{flex:1;text-align:center}
+.daynav .t b{display:block;font-size:18px}
+.daynav .t span{color:var(--mute);font-size:14px}
+.nb{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-size:20px}
+.nb:disabled{opacity:.35}
+.note{margin-top:12px;background:light-dark(#fbf4e4,#2a2414);color:light-dark(#6b4b0c,#ecd39b);border-radius:10px;padding:10px 12px;font-size:14px}
+h2{font:700 20px/1.2 Amiri,serif;margin:0 0 12px;color:var(--green2)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{border:1px solid var(--line);background:none;border-radius:10px;min-height:44px}
+.seg button.on[data-v="حاضرة"]{background:var(--green2);border-color:var(--green2);color:#fff}
+.seg button.on[data-v="قضاء"]{background:var(--amber);border-color:var(--amber);color:#fff}
+.seg button.on[data-v="فاتتني"]{background:var(--red);border-color:var(--red);color:#fff}
+.chk{display:flex;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:12px 2px;min-height:52px;text-align:start}
+.chk:first-of-type{border-top:0}
+.box{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);flex:none;display:grid;place-content:center;transition:.15s}
+.chk.on .box{background:var(--green2);border-color:var(--green2)}
+.chk.on .box::after{content:"";width:7px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk span{flex:1}.chk em{font-style:normal;color:var(--mute);font-size:13px}
+.pg{display:flex;align-items:center;gap:8px;padding:0 2px 6px 0}
+.pg input{width:110px;font:16px "IBM Plex Sans Arabic";padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.wird{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ctr{border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;background:var(--soft);position:relative}
+.ctr .tap{width:100%;border:0;background:none;padding:6px 0;min-height:96px;display:grid;place-content:center;gap:2px}
+.ctr .n{font:700 30px/1 "IBM Plex Sans Arabic";font-variant-numeric:tabular-nums}
+.ctr .l{font-size:13px;color:var(--mute)}
+.ctr.done{background:var(--green2);border-color:var(--green2);color:#fff}.ctr.done .l{color:#e3f3eb}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin:4px 6px 6px}.bar i{display:block;height:100%;background:var(--gold)}
+.ctr.done .bar i{background:#fff}
+.mini{display:flex;justify-content:center;gap:6px}
+.mini button{border:1px solid var(--line);background:var(--paper);border-radius:8px;font-size:13px;padding:4px 8px;min-height:32px;color:var(--ink)}
+.status{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:4px}
+.done-banner{display:none;margin-top:10px;font:700 18px Amiri,serif;color:var(--green2);text-align:center}
+.done-banner.show{display:block}
+.beads{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.bead{aspect-ratio:1;border-radius:50%;border:2px solid var(--line);background:none;font-size:12px;display:grid;place-content:center;color:var(--mute);padding:0}
+.bead.part{border-color:var(--gold);color:var(--ink)}
+.bead.full{background:var(--green2);border-color:var(--green2);color:#fff}
+.bead.fri{box-shadow:0 0 0 3px light-dark(#f0dca8,#5b4a1f)}
+.bead.cur{outline:2px solid var(--ink);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:5px;vertical-align:-1px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stats div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stats b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.stats span{font-size:13px;color:var(--mute)}
+.txt{font:400 21px/2.05 Amiri,serif;text-align:justify}
+.txt .r{color:var(--gold);font-size:16px;font-family:"IBM Plex Sans Arabic"}
+.txt .q{color:var(--green2)}
+.src{font-size:13px;color:var(--mute);margin-top:10px}
+details{border-top:1px solid var(--line);padding:12px 0}details:first-of-type{border-top:0}
+summary{font:700 19px Amiri,serif;cursor:pointer;min-height:32px;color:var(--green2)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:10px 4px;border-top:1px solid var(--line);vertical-align:top}
+td:last-child{white-space:nowrap;text-align:end;color:var(--mute);font-size:14px}
+td b{display:block}td span{color:var(--mute);font-size:13px}
+[hidden]{display:none!important}
+.sync{font-size:12px;color:#cfe3d8;margin-top:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div>
+      <h1>الورد الشاذلي</h1>
+      <div class="sub" id="hsub">أربعون يومًا لتجديد العهد</div>
+      <div class="sync" id="sync">جارٍ التحميل…</div>
+    </div>
+    <div class="ring" aria-label="الأيام المكتملة">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="8"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="#d9ac55" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5" style="transition:stroke-dashoffset .5s"/></svg>
+      <b><span id="ringN">0</span><small>من ٤٠ يومًا</small></b>
+    </div>
+  </div>
+</header>
+<main>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="today" aria-selected="true">اليوم</button>
+    <button role="tab" data-tab="forty" aria-selected="false">الأربعون</button>
+    <button role="tab" data-tab="texts" aria-selected="false">النصوص</button>
+    <button role="tab" data-tab="dates" aria-selected="false">المواعيد ⚙</button>
+  </nav>
+
+  <section id="today">
+    <div class="card">
+      <div class="daynav">
+        <button class="nb" id="prev" aria-label="اليوم السابق">›</button>
+        <div class="t"><b id="dTitle"></b><span id="dSub"></span></div>
+        <button class="nb" id="next" aria-label="اليوم التالي">‹</button>
+      </div>
+      <div class="note" id="dNote" hidden></div>
+    </div>
+
+    <div class="card">
+      <h2>الصلاة</h2>
+      <div class="seg" id="prayer">
+        <button data-v="حاضرة">حاضرة</button><button data-v="قضاء">قضاء</button><button data-v="فاتتني">فاتتني</button>
+      </div>
+    </div>
+
+    <div class="card" id="list">
+      <h2>الأوراد</h2>
+      <button class="chk" data-k="m"><i class="box"></i><span>دعاء الصباح</span><em>أول النبراس</em></button>
+      <button class="chk" data-k="e"><i class="box"></i><span>دعاء المساء</span><em>أول النبراس</em></button>
+      <button class="chk" data-k="b"><i class="box"></i><span>حزب البحر</span><em>ص ٥٦</em></button>
+      <button class="chk" data-k="h"><i class="box"></i><span>حفظ صفحة من القرآن</span><em>صفحة اليوم</em></button>
+      <div class="pg"><label for="pgIn">رقم الصفحة</label><input id="pgIn" inputmode="numeric" placeholder="مثلًا ٢٥"></div>
+      <button class="chk" data-k="g" id="maghara" hidden><i class="box"></i><span>حضور المغارة</span><em>الجمعة</em></button>
+    </div>
+
+    <div class="card">
+      <h2>الورد ×١٠٠</h2>
+      <div class="wird" id="wird"></div>
+      <div class="status">اضغط على العدّاد مع كل ذكر.</div>
+    </div>
+    <div class="done-banner" id="doneB">تمّ يومك، تقبّل الله</div>
+  </section>
+
+  <section id="forty" hidden>
+    <div class="stats">
+      <div><b id="sDays">0</b><span>يوم مكتمل</span></div>
+      <div><b id="sPages">0</b><span>صفحة محفوظة</span></div>
+      <div><b id="sMag">0</b><span>من ٦ جُمَع بالمغارة</span></div>
+    </div>
+    <div class="card">
+      <h2>الأيام الأربعون</h2>
+      <div class="beads" id="beads"></div>
+      <div class="legend"><span><i style="background:var(--green2)"></i>مكتمل</span><span><i style="border:2px solid var(--gold)"></i>بدأته</span><span><i style="background:light-dark(#f0dca8,#5b4a1f)"></i>جمعة</span></div>
+    </div>
+  </section>
+
+  <section id="texts" hidden>
+    <a class="card nib" href="nibras.html"><b>📖 نبراس الأتقياء ودليل الأنقياء</b><span>الكتاب كاملًا: الأحزاب والوظائف، مفهرس مع البحث</span></a>
+    <div class="card">
+      <details open>
+        <summary>دعاء الصباح والمساء</summary>
+        <div class="txt">اللهم اجعل صباحنا صباح الصالحين، ولساننا لسان الذاكرين، وقلوبنا قلوب الخاشعين. اللهم نسألك خير الصباح وخير المساء، وخير القضاء وخير القدر، وخير ما جرى به القلم، برحمتك يا أرحم الراحمين. ولا تفضح لي سريرةً على رؤوس الخلائق. اللهم إني آمنت بك فقوِّ فيك يقيني، وبك اعتصمت فأصلح لي ديني، وبجنابك لذتُ فجنّبني ما يؤذيني، وعليك توكلت فارزقني ما يكفيني. وصلى الله على سيدنا ومولانا محمد وعلى آله وصحبه وسلم تسليمًا.</div>
+        <div class="src">من «نبراس الأتقياء»: دعاء الإمام الشاذلي، وصّى به مريديه صباحًا ومساءً.</div>
+      </details>
+      <details>
+        <summary>حزب البحر</summary>
+        <div class="txt">
+        يا عليُّ يا عظيم، يا حليمُ يا عليم، أنت ربي وعلمُك حسبي، فنِعمَ الربُّ ربي ونعم الحسبُ حسبي، تنصرُ من تشاء وأنت العزيز الرحيم. نسألك العصمةَ في الحركات والسكنات والكلمات والإرادات والخطرات، من الشكوك والظنون والأوهام الساترة للقلوب عن مطالعة الغيوب، فقد ابتُلي المؤمنون وزُلزلوا زلزالًا شديدًا، وإذ يقول المنافقون والذين في قلوبهم مرضٌ ما وعدنا اللهُ ورسولُه إلا غرورًا. فثبِّتنا وانصرنا، وسخِّر لنا هذا البحر كما سخَّرتَ البحر لموسى، وسخَّرت النار لإبراهيم، وسخَّرت الجبال والحديد لداود، وسخَّرت الريح والشياطين والجن لسليمان، وسخِّر لنا كلَّ بحرٍ هو لك في الأرض والسماء والمُلك والملكوت، وبحرَ الدنيا وبحرَ الآخرة، وسخِّر لنا كلَّ شيء يا من بيده ملكوتُ كلِّ شيء.
+        <b>كهيعص</b> <span class="r">(ثلاثًا)</span>
+        انصرنا فإنك خيرُ الناصرين، وافتح لنا فإنك خير الفاتحين، واغفر لنا فإنك خير الغافرين، وارحمنا فإنك خير الراحمين، وارزقنا فإنك خير الرازقين، واهدنا ونجِّنا من القوم الظالمين. وهب لنا ريحًا طيبةً كما هي في علمك، وانشرها علينا من خزائن رحمتك، واحملنا بها حملَ الكرامة مع السلامة والعافية في الدين والدنيا والآخرة، إنك على كل شيء قدير. اللهم يسِّر لنا أمورنا مع الراحة لقلوبنا وأبداننا، والسلامة والعافية في ديننا ودنيانا، وكن لنا صاحبًا في سفرنا وخليفةً في أهلنا، واطمس على وجوه أعدائنا، وامسخهم على مكانتهم فلا يستطيعون المضيَّ ولا المجيءَ إلينا.
+        <span class="q">﴿وَلَوْ نَشَاءُ لَطَمَسْنَا عَلَىٰ أَعْيُنِهِمْ فَاسْتَبَقُوا الصِّرَاطَ فَأَنَّىٰ يُبْصِرُونَ ۝ وَلَوْ نَشَاءُ لَمَسَخْنَاهُمْ عَلَىٰ مَكَانَتِهِمْ فَمَا اسْتَطَاعُوا مُضِيًّا وَلَا يَرْجِعُونَ﴾</span>
+        <span class="q">﴿يس ۝ وَالْقُرْآنِ الْحَكِيمِ ۝ إِنَّكَ لَمِنَ الْمُرْسَلِينَ ۝ عَلَىٰ صِرَاطٍ مُّسْتَقِيمٍ ۝ تَنزِيلَ الْعَزِيزِ الرَّحِيمِ ۝ لِتُنذِرَ قَوْمًا مَّا أُنذِرَ آبَاؤُهُمْ فَهُمْ غَافِلُونَ ۝ لَقَدْ حَقَّ الْقَوْلُ عَلَىٰ أَكْثَرِهِمْ فَهُمْ لَا يُؤْمِنُونَ ۝ إِنَّا جَعَلْنَا فِي أَعْنَاقِهِمْ أَغْلَالًا فَهِيَ إِلَى الْأَذْقَانِ فَهُم مُّقْمَحُونَ ۝ وَجَعَلْنَا مِن بَيْنِ أَيْدِيهِمْ سَدًّا وَمِنْ خَلْفِهِمْ سَدًّا فَأَغْشَيْنَاهُمْ فَهُمْ لَا يُبْصِرُونَ﴾</span>
+        <b>شاهت الوجوه</b> <span class="r">(ثلاثًا)</span>
+        <span class="q">﴿وَعَنَتِ الْوُجُوهُ لِلْحَيِّ الْقَيُّومِ ۖ وَقَدْ خَابَ مَنْ حَمَلَ ظُلْمًا﴾</span>
+        طس، حم عسق، <span class="q">﴿مَرَجَ الْبَحْرَيْنِ يَلْتَقِيَانِ ۝ بَيْنَهُمَا بَرْزَخٌ لَّا يَبْغِيَانِ﴾</span>
+        <b>حم</b> <span class="r">(سبعًا)</span> حُمَّ الأمرُ وجاء النصرُ فعلينا لا يُنصرون.
+        <span class="q">﴿حم ۝ تَنزِيلُ الْكِتَابِ مِنَ اللَّهِ الْعَزِيزِ الْعَلِيمِ ۝ غَافِرِ الذَّنبِ وَقَابِلِ التَّوْبِ شَدِيدِ الْعِقَابِ ذِي الطَّوْلِ ۖ لَا إِلَٰهَ إِلَّا هُوَ ۖ إِلَيْهِ الْمَصِيرُ﴾</span>
+        بسم الله بابُنا، تبارك حيطانُنا، يس سقفُنا، كهيعص كفايتُنا، حم عسق حمايتُنا. <span class="q">﴿فَسَيَكْفِيكَهُمُ اللَّهُ ۚ وَهُوَ السَّمِيعُ الْعَلِيمُ﴾</span> <span class="r">(ثلاثًا)</span>
+        سترُ العرشِ مسبولٌ علينا، وعينُ الله ناظرةٌ إلينا، بحول الله لا يُقدَر علينا. <span class="q">﴿وَاللَّهُ مِن وَرَائِهِم مُّحِيطٌ ۝ بَلْ هُوَ قُرْآنٌ مَّجِيدٌ ۝ فِي لَوْحٍ مَّحْفُوظٍ﴾</span>
+        <span class="q">﴿فَاللَّهُ خَيْرٌ حَافِظًا ۖ وَهُوَ أَرْحَمُ الرَّاحِمِينَ﴾</span> <span class="r">(ثلاثًا)</span>
+        <span class="q">﴿إِنَّ وَلِيِّيَ اللَّهُ الَّذِي نَزَّلَ الْكِتَابَ ۖ وَهُوَ يَتَوَلَّى الصَّالِحِينَ﴾</span> <span class="r">(ثلاثًا)</span>
+        <span class="q">﴿حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ ۖ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ﴾</span> <span class="r">(ثلاثًا)</span>
+        بسم الله الذي لا يضرُّ مع اسمه شيءٌ في الأرض ولا في السماء وهو السميع العليم <span class="r">(ثلاثًا)</span>
+        ولا حول ولا قوة إلا بالله العلي العظيم <span class="r">(ثلاثًا)</span>
+        وصلى الله على سيدنا محمد وعلى آله وصحبه وسلم.
+        </div>
+        <div class="src">الرواية المتداولة؛ قابلها بنسخة «نبراس الأتقياء» ص ٥٦.</div>
+      </details>
+    </div>
+  </section>
+
+  <section id="dates" hidden>
+    <div class="card">
+      <h2>مواعيد النبراس</h2>
+      <table><tbody id="dList"></tbody></table>
+      <div class="src">التواريخ الهجرية تقريبية، وقد تختلف بيوم حسب رؤية الهلال في تونس.</div>
+    </div>
+    <div class="card set">
+      <h2>الإعدادات</h2>
+      <label>تاريخ بداية الأربعين <input type="date" id="sStart"></label>
+      <label>تذكير يومي <input type="checkbox" id="rOn"></label>
+      <label>وقت التذكير <input type="time" id="rTime" value="05:30"></label>
+      <label>تذكير المغارة يوم الجمعة <input type="checkbox" id="rFri" checked></label>
+      <div class="src" id="rNote"></div>
+      <button class="btn" id="sReset">ابدأ أربعين جديدة من اليوم</button>
+      <div class="src">كل بياناتك محفوظة على هاتفك فقط، ولا تُرسَل إلى أي جهة.</div>
+    </div>
+  </section>
+</main>
+<script>
+{
+const N=40,WIRD=[["استغفار","أستغفر الله"],["صلاة","على النبي ﷺ"],["تهليل","لا إله إلا الله"]];
+const DATES=[["كل صباح ومساء","دعاء الإمام الشاذلي","أول الكتاب",""],["كل يوم","حزب البحر","ص ٥٦",""],["كل جمعة","المغارة: ختم القرآن ثم وظيفة ابن عرفة","ص ١١٢",""],["مع الأختام","وظيفة الأختام","ص ٧١–٧٣",""],["أول جمعة من رجب","حزب التوحيد","ص ٥٤",""],["آخر جمعة من رمضان","وظيفة الاستغفار","ص ١١١",""],["ثاني جمعة من المحرم","وظيفة الزيارة للحرم النبوي","ص ١٠٠",""],["المولد النبوي","وظيفة المولد (لم يحدد الكتاب موعدها)","ص ١٠٢–١٠٨",""],["آخر جمعة من ربيع الثاني","وظيفة الفاتحة","ص ١٠٩",""]];
+const pad=n=>String(n).padStart(2,"0"),ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const NOTES={};
+let START=(()=>{try{const s=localStorage.getItem("wird.start");if(s){const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)}}catch(e){}const t=new Date();t.setHours(0,0,0,0);try{localStorage.setItem("wird.start",ymd(t))}catch(e){}return t})();
+const $=s=>document.querySelector(s),ar=n=>Number(n).toLocaleString("ar-EG");
+const dayDate=i=>new Date(START.getFullYear(),START.getMonth(),START.getDate()+i);
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const fmtG=new Intl.DateTimeFormat("ar-TN",{weekday:"long",day:"numeric",month:"long"});
+let fmtH;try{fmtH=new Intl.DateTimeFormat("ar-TN-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"})}catch(e){fmtH=null}
+const todayIdx=()=>{const t=new Date();t.setHours(0,0,0,0);return Math.max(0,Math.min(N-1,Math.round((t-START)/864e5)))};
+let cur=todayIdx(),data={},db=null,uid=null,useLocal=false;
+const blank=()=>({p:"",m:false,e:false,b:false,h:false,g:false,pg:"",w:[0,0,0]});
+const get=k=>Object.assign(blank(),data[k]||{});
+const isFri=i=>dayDate(i).getDay()===5;
+const complete=(d,i)=>(d.p==="حاضرة"||d.p==="قضاء")&&d.m&&d.e&&d.b&&d.h&&d.w.every(x=>x>=100);
+const started=d=>d.p||d.m||d.e||d.b||d.h||d.g||d.w.some(x=>x>0);
+/* storage */
+const LS="shadhili40";
+function loadLocal(){try{data=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){data={}}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(data))}catch(e){}}
+const pend={},timers={},busy={};
+function queue(k){saveLocal();if(!db||useLocal)return;pend[k]=true;clearTimeout(timers[k]);timers[k]=setTimeout(()=>flush(k),700)}
+async function flush(k){if(busy[k]){timers[k]=setTimeout(()=>flush(k),400);return}busy[k]=true;
+  try{await db.collection("data/users/"+uid).doc("d"+k).set(Object.assign({},data[k]));pend[k]=false;setSync("محفوظ")}
+  catch(e){setSync(e&&e.code==="quota_exceeded"?"تعذّر الحفظ: المساحة ممتلئة":"تعذّر الحفظ، سيُعاد المحاولة");if(!(e&&e.code==="invalid_argument"))timers[k]=setTimeout(()=>flush(k),3000)}
+  finally{busy[k]=false}}
+function setSync(t){$("#sync").textContent=t}
+function upd(fn){const k=key(dayDate(cur)),d=get(k);fn(d);data[k]=d;queue(k);render()}
+/* render */
+function render(){
+  const d0=dayDate(cur),k=key(d0),d=get(k);
+  $("#dTitle").textContent="اليوم "+ar(cur+1)+" — "+fmtG.format(d0);
+  $("#dSub").textContent=fmtH?fmtH.format(d0):"";
+  $("#prev").disabled=cur===0;$("#next").disabled=cur===N-1;
+  const n=NOTES[k];$("#dNote").hidden=!n;$("#dNote").textContent=n||"";
+  document.querySelectorAll("#prayer button").forEach(b=>b.classList.toggle("on",b.dataset.v===d.p));
+  document.querySelectorAll(".chk").forEach(b=>{b.classList.toggle("on",!!d[b.dataset.k]);b.setAttribute("aria-pressed",!!d[b.dataset.k])});
+  $("#maghara").hidden=!isFri(cur);
+  if(document.activeElement!==$("#pgIn"))$("#pgIn").value=d.pg||"";
+  $("#wird").innerHTML=WIRD.map((w,i)=>{const v=d.w[i];return `<div class="ctr${v>=100?" done":""}"><button class="tap" data-i="${i}" aria-label="${w[0]}"><span class="n">${ar(v)}</span><span class="l">${w[1]}</span></button><div class="bar"><i style="width:${Math.min(100,v)}%"></i></div><div class="mini"><button data-m="${i}" aria-label="إنقاص">−١</button><button data-f="${i}" aria-label="إكمال">١٠٠</button></div></div>`}).join("");
+  $("#doneB").classList.toggle("show",complete(d));
+  let full=0,pages=0,mag=0;const beads=[];
+  for(let i=0;i<N;i++){const dd=get(key(dayDate(i))),c=complete(dd);if(c)full++;if(dd.h)pages++;if(dd.g&&isFri(i))mag++;
+    beads.push(`<button class="bead${c?" full":started(dd)?" part":""}${isFri(i)?" fri":""}${i===cur?" cur":""}" data-d="${i}" aria-label="اليوم ${i+1}">${ar(i+1)}</button>`)}
+  $("#beads").innerHTML=beads.join("");
+  $("#sDays").textContent=ar(full);$("#sPages").textContent=ar(pages);$("#sMag").textContent=ar(mag);
+  $("#ringN").textContent=ar(full);$("#arc").style.strokeDashoffset=276.5*(1-full/N);
+}
+$("#dList").innerHTML=DATES.map(r=>`<tr><td><b>${r[1]}</b><span>${r[0]} · ${r[2]}</span></td><td>${r[3]}</td></tr>`).join("");
+/* events */
+$("#prev").onclick=()=>{if(cur>0){cur--;render()}};
+$("#next").onclick=()=>{if(cur<N-1){cur++;render()}};
+$("#prayer").onclick=e=>{const b=e.target.closest("button");if(b)upd(d=>{d.p=d.p===b.dataset.v?"":b.dataset.v})};
+document.querySelectorAll(".chk").forEach(b=>b.onclick=()=>upd(d=>{d[b.dataset.k]=!d[b.dataset.k]}));
+$("#pgIn").oninput=e=>{const v=e.target.value.slice(0,20);upd(d=>{d.pg=v;if(v&&!d.h)d.h=true})};
+$("#wird").onclick=e=>{const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.i!=null)upd(d=>{d.w=d.w.slice();d.w[+t.dataset.i]++;if(navigator.vibrate&&d.w[+t.dataset.i]===100)try{navigator.vibrate(60)}catch(x){}});
+  else if(t.dataset.m!=null)upd(d=>{d.w=d.w.slice();d.w[+t.dataset.m]=Math.max(0,d.w[+t.dataset.m]-1)});
+  else if(t.dataset.f!=null)upd(d=>{d.w=d.w.slice();d.w[+t.dataset.f]=Math.max(100,d.w[+t.dataset.f])})};
+$("#beads").onclick=e=>{const b=e.target.closest(".bead");if(!b)return;cur=+b.dataset.d;show("today")};
+function show(id){document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!==id);document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===id));render();window.scrollTo(0,0)}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>show(b.dataset.tab));
+/* boot */
+loadLocal();render();
+useLocal=true;setSync("محفوظ على هذا الجهاز");
+/* settings */
+const LN=()=>window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;
+$("#sStart").value=ymd(START);
+$("#sStart").onchange=e=>{const v=e.target.value;if(!v)return;try{localStorage.setItem("wird.start",v)}catch(x){}const[a,b,c]=v.split("-").map(Number);START=new Date(a,b-1,c);cur=todayIdx();render()};
+$("#sReset").onclick=()=>{if(!confirm("بدء أربعين جديدة من اليوم؟ سيُمحى سجل الأيام السابقة."))return;data={};saveLocal();const t=new Date();t.setHours(0,0,0,0);START=t;try{localStorage.setItem("wird.start",ymd(t))}catch(x){}$("#sStart").value=ymd(t);cur=todayIdx();render()};
+const rem=(()=>{try{return JSON.parse(localStorage.getItem("wird.rem"))||{on:false,t:"05:30",f:true}}catch(e){return{on:false,t:"05:30",f:true}}})();
+$("#rOn").checked=rem.on;$("#rTime").value=rem.t;$("#rFri").checked=rem.f;
+if(!LN())$("#rNote").textContent="التذكير متاح في تطبيق الهاتف.";
+async function applyRem(){
+  rem.on=$("#rOn").checked;rem.t=$("#rTime").value||"05:30";rem.f=$("#rFri").checked;
+  try{localStorage.setItem("wird.rem",JSON.stringify(rem))}catch(e){}
+  const L=LN();if(!L)return;
+  try{
+    await L.cancel({notifications:[{id:1},{id:2}]});
+    if(!rem.on){$("#rNote").textContent="";return}
+    const p=await L.requestPermissions();if(p.display!=="granted"){$("#rOn").checked=rem.on=false;$("#rNote").textContent="لم يُسمح بالإشعارات من إعدادات الهاتف.";return}
+    const[hh,mm]=rem.t.split(":").map(Number),n=[{id:1,title:"الورد الشاذلي",body:"حان وقت الورد اليومي 🌿",schedule:{on:{hour:hh,minute:mm},allowWhileIdle:true}}];
+    if(rem.f)n.push({id:2,title:"يوم الجمعة",body:"اليوم المغارة: ختم القرآن ثم وظيفة ابن عرفة",schedule:{on:{weekday:6,hour:hh,minute:mm},allowWhileIdle:true}});
+    await L.schedule({notifications:n});$("#rNote").textContent="سيصلك التذكير كل يوم على "+rem.t;
+  }catch(e){$("#rNote").textContent="تعذّر ضبط التذكير."}
+}
+["#rOn","#rTime","#rFri"].forEach(s=>$(s).onchange=applyRem);
+if(rem.on)applyRem();
+}
+</script>
+</body>
+</html>

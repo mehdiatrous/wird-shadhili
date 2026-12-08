@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">الورد الشاذلي</string>
+    <string name="title_activity_main">الورد الشاذلي</string>
+    <string name="package_name">tn.atrous.wirdshadhili</string>
+    <string name="custom_url_scheme">tn.atrous.wirdshadhili</string>
+</resources>
